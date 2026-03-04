@@ -1,0 +1,122 @@
+# =============================================================================
+# AI Voice Assistant - Python Dependencies
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Core & Configuration
+# -----------------------------------------------------------------------------
+pyyaml>=6.0.1
+pydantic>=2.5.0
+python-dotenv>=1.0.0
+click>=8.1.0
+rich>=13.7.0
+
+# -----------------------------------------------------------------------------
+# Voice Processing - Speech-to-Text
+# -----------------------------------------------------------------------------
+faster-whisper>=1.0.0
+openai-whisper>=20231117
+webrtcvad>=2.0.10
+pyaudio>=0.2.14
+speechrecognition>=3.10.0
+
+# Alternative STT (optional)
+vosk>=0.3.45
+
+# -----------------------------------------------------------------------------
+# Voice Processing - Text-to-Speech
+# -----------------------------------------------------------------------------
+TTS>=0.22.0          # Coqui TTS
+pyttsx3>=2.90        # System TTS
+edge-tts>=6.1.0      # Microsoft Edge TTS (free)
+
+elevenlabs>=1.0.0    # ElevenLabs (optional, requires API key)
+
+# -----------------------------------------------------------------------------
+# Voice Processing - Wake Word Detection
+# -----------------------------------------------------------------------------
+pvporcupine>=3.0.0   # Picovoice Porcupine
+openwakeword>=0.5.0  # Open-source alternative
+
+# -----------------------------------------------------------------------------
+# LLM Integration
+# -----------------------------------------------------------------------------
+ollama>=0.1.0        # Local LLM via Ollama
+openai>=1.6.0        # OpenAI API
+anthropic>=0.8.0     # Anthropic Claude API
+
+# Local model support
+llama-cpp-python>=0.2.0
+huggingface-hub>=0.19.0
+transformers>=4.36.0
+
+# -----------------------------------------------------------------------------
+# Memory & Database
+# -----------------------------------------------------------------------------
+sqlite3-python>=0.0.1
+chromadb>=0.4.18
+sqlalchemy>=2.0.0
+alembic>=1.13.0
+
+# -----------------------------------------------------------------------------
+# Action Execution - System Control
+# -----------------------------------------------------------------------------
+pyautogui>=0.9.54    # GUI automation
+psutil>=5.9.6        # Process management
+pygetwindow>=0.0.9   # Window management
+pywinctl>=0.3        # Cross-platform window control
+
+# Web automation
+selenium>=4.15.0
+playwright>=1.40.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+
+# -----------------------------------------------------------------------------
+# UI - Desktop Interface
+# -----------------------------------------------------------------------------
+PyQt6>=6.6.0         # Desktop GUI
+eel>=0.16.0          # HTML/JS in desktop (alternative)
+
+# For Electron-based UI (Node.js required)
+# See package.json in ui/ directory
+
+# -----------------------------------------------------------------------------
+# Utilities
+# -----------------------------------------------------------------------------
+numpy>=1.24.0
+scipy>=1.11.0
+pillow>=10.1.0
+
+# Audio processing
+librosa>=0.10.0
+soundfile>=0.12.0
+sounddevice>=0.4.6
+
+# Async support
+asyncio-mqtt>=0.16.0
+aiohttp>=3.9.0
+
+# -----------------------------------------------------------------------------
+# Development & Testing
+# -----------------------------------------------------------------------------
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.0.0
+
+# -----------------------------------------------------------------------------
+# Optional Enhancements
+# -----------------------------------------------------------------------------
+# For advanced NLP
+spacy>=3.7.0
+
+# For task scheduling
+schedule>=1.2.0
+APScheduler>=3.10.0
+
+# For notifications
+plyer>=2.1.0
+win10toast>=0.9; platform_system=="Windows"

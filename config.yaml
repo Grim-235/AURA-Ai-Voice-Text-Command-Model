@@ -1,0 +1,244 @@
+# AI Voice Assistant Configuration
+# Primary configuration file for the desktop AI assistant
+
+# =============================================================================
+# ASSISTANT IDENTITY
+# =============================================================================
+assistant:
+  name: "AURA"
+  version: "1.0.0"
+  wake_words:
+    - "hey aura"
+    - "okay aura"
+    - "aura"
+  language: "en"
+  response_style: "concise"  # Options: concise, detailed, friendly, professional
+  confirmation_required: true
+  dangerous_commands_confirm: true
+
+# =============================================================================
+# VOICE PROCESSING
+# =============================================================================
+voice:
+  # Microphone settings
+  microphone:
+    device_index: null  # null = default device
+    sample_rate: 16000
+    chunk_size: 1024
+    channels: 1
+  
+  # Speech-to-Text Engine
+  stt:
+    engine: "vosk"              # Options: faster-whisper, whisper, vosk
+    model_size: "base"          # Options: tiny, base, small, medium, large
+    language: "en"
+    device: "auto"              # auto, cpu, cuda
+    compute_type: "int8"        # int8, float16, float32
+    beam_size: 5
+    vad_filter: true
+    vad_parameters:
+      threshold: 0.5
+      min_speech_duration_ms: 250
+      max_speech_duration_s: 30
+      min_silence_duration_ms: 500
+  
+  # Text-to-Speech Engine
+  tts:
+    engine: "edge-tts"          # Options: coqui, elevenlabs, pyttsx3, edge-tts
+    voice: "en-US-AriaNeural"
+    speed: 1.0
+    volume: 0.9
+    # Coqui TTS specific
+    coqui_model: "tts_models/en/vctk/vits"
+    # ElevenLabs specific (if used)
+    elevenlabs_api_key: null
+    elevenlabs_voice_id: "21m00Tcm4TlvDq8ikWAM"
+  
+  # Wake Word Detection
+  wake_word:
+    engine: "porcupine"       # Options: porcupine, openwakeword, snowboy
+    sensitivity: 0.7
+    porcupine_access_key: null  # Required for Porcupine
+    custom_wake_word_path: null
+
+# =============================================================================
+# LLM CONFIGURATION
+# =============================================================================
+llm:
+  # Primary LLM Provider
+  provider: "ollama"          # Options: ollama, openai, anthropic, local
+  
+  # Ollama Configuration (Local)
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "qwen2.5:7b"       # Options: qwen2.5:7b, llama3.2:3b, mistral, codellama, etc.
+    temperature: 0.7
+    max_tokens: 2048
+    context_window: 8192
+    timeout: 30
+  
+  # OpenAI Configuration (Cloud)
+  openai:
+    api_key: null
+    model: "gpt-4o-mini"
+    temperature: 0.7
+    max_tokens: 2048
+  
+  # Anthropic Configuration (Cloud)
+  anthropic:
+    api_key: null
+    model: "claude-3-haiku-20240307"
+    temperature: 0.7
+    max_tokens: 2048
+
+# =============================================================================
+# MEMORY SYSTEM
+# =============================================================================
+memory:
+  database_type: "sqlite"     # Options: sqlite, chromadb
+  sqlite_path: "data/aura_memory.db"
+  chromadb_path: "data/chromadb"
+  
+  # Conversation retention
+  max_conversation_history: 50
+  conversation_ttl_days: 30
+  
+  # Context settings
+  context_window_size: 10
+  summarize_after: 20
+
+# =============================================================================
+# ACTION EXECUTION
+# =============================================================================
+actions:
+  # System action permissions
+  allowed_system_commands:
+    - "ls"
+    - "dir"
+    - "pwd"
+    - "cd"
+    - "echo"
+    - "cat"
+    - "type"
+    - "find"
+    - "grep"
+    - "ps"
+    - "tasklist"
+  
+  blocked_commands:
+    - "rm -rf /"
+    - "format"
+    - "del /f /s /q"
+    - "rd /s /q"
+  
+  # File system permissions
+  allowed_directories:
+    - "~/Documents"
+    - "~/Downloads"
+    - "~/Desktop"
+    - "~/Music"
+    - "~/Pictures"
+  
+  # Web browsing
+  web:
+    default_browser: "default"  # default, chrome, firefox, edge
+    download_directory: "~/Downloads"
+    headless: false
+  
+  # Application control
+  applications:
+    auto_close_confirm: true
+    launch_timeout: 10
+
+# =============================================================================
+# UI CONFIGURATION
+# =============================================================================
+ui:
+  theme: "dark"               # Options: dark, light, auto
+  accent_color: "#6366f1"
+  
+  # Window settings
+  window:
+    width: 1200
+    height: 800
+    min_width: 800
+    min_height: 600
+    always_on_top: false
+    start_minimized: false
+    show_in_tray: true
+  
+  # Visualizer settings
+  visualizer:
+    enabled: true
+    type: "waveform"          # Options: waveform, bars, circle, particles
+    color: "#6366f1"
+    sensitivity: 1.0
+  
+  # Avatar settings
+  avatar:
+    enabled: true
+    type: "animated"          # Options: static, animated, 3d
+    style: "modern"
+
+# =============================================================================
+# PLUGIN SYSTEM
+# =============================================================================
+plugins:
+  enabled: true
+  directory: "plugins"
+  auto_load: true
+  allowed_plugins: []         # Empty = all allowed
+  blocked_plugins: []
+
+# =============================================================================
+# LOGGING
+# =============================================================================
+logging:
+  level: "INFO"               # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: "logs/aura.log"
+  max_size_mb: 10
+  backup_count: 5
+  console_output: true
+
+# =============================================================================
+# PERFORMANCE
+# =============================================================================
+performance:
+  # CPU/GPU settings
+  use_gpu: true
+  gpu_device: 0
+  cpu_threads: 4
+  
+  # Caching
+  enable_cache: true
+  cache_directory: "cache"
+  max_cache_size_mb: 500
+  
+  # Response timeouts
+  stt_timeout: 10
+  llm_timeout: 30
+  tts_timeout: 10
+  action_timeout: 60
+
+# =============================================================================
+# SECURITY
+# =============================================================================
+security:
+  # Command sandboxing
+  sandbox_enabled: true
+  max_command_length: 1000
+  require_confirmation_for:
+    - delete
+    - modify_system
+    - install
+    - uninstall
+    - network_change
+  
+  # API key encryption
+  encrypt_api_keys: true
+  key_storage: "keyring"      # Options: keyring, file, env
+  
+  # Privacy
+  collect_analytics: false
+  local_processing_only: true
+  cloud_fallback: false
