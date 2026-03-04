@@ -56,7 +56,7 @@ A powerful, modular AI voice assistant for desktop computers that can control yo
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/aura-voice-assistant.git
+git clone https://github.com/Grim-235/AURA-Ai-Voice-Text-Command-Model.git
 cd aura-voice-assistant
 ```
 
